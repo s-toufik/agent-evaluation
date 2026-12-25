@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-evaluation"
+version = "1.1.0"
+authors = [
+    { name = "Toufik Saouchi" },
+]
+description = "Evaluates a running agent from the outside, over the HTTP endpoint its clients use"
+readme = "Readme.md"
+requires-python = ">=3.14"
+keywords = ["llm", "agent", "evaluation", "llm-as-judge", "sse"]
+license = "MIT"
+classifiers = [
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+    "Private :: Do Not Upload",
+]
+dependencies = [
+    "httpx",
+    "pydantic>=2",
+    "python-dotenv",
+    "langchain-core",
+    "langchain-openai",
+]
+
+[project.scripts]
+agent-evaluation = "agent_evaluation.bootstrap.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+    "pytest-xdist>=3.6.0",
+    "ruff",
+    "ty",
+    "pre-commit",
+    "import-linter>=2.17",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+agent_evaluation = ["control_panel.json"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "UP", "I"]
+ignore = ["E501"]
+
+[tool.ty.src]
+include = ["src"]
+exclude = [".venv", "tests"]
+
+[project.urls]
+Homepage = "https://github.com/s-toufik/agent-evaluation"
+Repository = "https://github.com/s-toufik/agent-evaluation"

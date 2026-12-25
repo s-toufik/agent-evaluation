@@ -1,0 +1,78 @@
+[importlinter]
+root_packages =
+    agent_evaluation
+include_external_packages = True
+
+[importlinter:contract:the-layers-bootstrap-then-adapter-then]
+name = The layers: bootstrap, then adapter, then application, then domain
+type = layers
+containers =
+    agent_evaluation
+layers =
+    bootstrap
+    adapter
+    application
+    domain
+
+[importlinter:contract:the-domain-and-the-application-import-no]
+name = The domain and the application import no framework, configuration or case
+type = forbidden
+source_modules =
+    agent_evaluation.domain
+    agent_evaluation.application
+forbidden_modules =
+    langchain
+    langchain_core
+    langchain_openai
+    pydantic
+    httpx
+    dotenv
+    agent_evaluation.configuration
+    agent_evaluation.cases
+allow_indirect_imports = True
+
+[importlinter:contract:cases-are-written-only-with-the-domain]
+name = Cases are written only with the domain
+type = forbidden
+source_modules =
+    agent_evaluation.cases
+forbidden_modules =
+    langchain
+    langchain_core
+    langchain_openai
+    pydantic
+    httpx
+    dotenv
+    agent_evaluation.application
+    agent_evaluation.adapter
+    agent_evaluation.bootstrap
+allow_indirect_imports = True
+
+[importlinter:contract:only-the-judge-talks-to-a-model]
+name = Only the judge talks to a model
+type = forbidden
+source_modules =
+    agent_evaluation
+forbidden_modules =
+    langchain
+    langchain_core
+    langchain_openai
+ignore_imports =
+    agent_evaluation.adapter.judge -> langchain
+    agent_evaluation.adapter.judge -> langchain_core
+    agent_evaluation.adapter.judge -> langchain_openai
+    agent_evaluation.adapter.judge.** -> langchain
+    agent_evaluation.adapter.judge.** -> langchain_core
+    agent_evaluation.adapter.judge.** -> langchain_openai
+unmatched_ignore_imports_alerting = none
+allow_indirect_imports = True
+
+[importlinter:contract:the-evaluation-never-imports-the-agent]
+name = The evaluation never imports the agent
+type = forbidden
+source_modules =
+    agent_evaluation
+forbidden_modules =
+    agent_runtime
+    bootstrap
+allow_indirect_imports = True
